@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festa do Pijama da Daniela</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #fef2f2 100%);
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Pacifico', cursive;
+        }
+        .star-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: #ffd700;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.1);
+        }
+        .floating {
+            animation: float 4s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .pijama-badge {
+            background: #fff1f2;
+            color: #e11d48;
+            border: 1px dashed #fda4af;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="star-container" id="starContainer"></div>
+
+    <div class="max-w-md w-full glass-card rounded-[3rem] p-10 text-center relative z-10 border-indigo-100">
+        <!-- Ícone Decorativo -->
+        <div class="flex justify-center mb-6">
+            <div class="bg-white p-5 rounded-full shadow-inner floating">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    <path d="M19 3v4"/>
+                    <path d="M21 5h-4"/>
+                </svg>
+            </div>
+        </div>
+
+        <h2 class="text-indigo-500 font-bold tracking-[0.2em] uppercase text-xs mb-3">Estás convidado para a</h2>
+        <h1 class="text-5xl font-cursive text-indigo-700 mb-2">Festa do Pijama</h1>
+        <p class="text-gray-500 text-lg mb-8">da nossa querida</p>
+        
+        <div class="bg-indigo-600 text-white py-4 px-8 rounded-full shadow-lg mb-10 inline-block">
+            <span class="text-2xl font-bold">DANIELA PAULO</span>
+        </div>
+
+        <!-- Instrução Especial -->
+        <div class="pijama-badge py-3 px-6 rounded-2xl mb-8 animate-pulse font-semibold">
+            ✨ Traga o seu pijama confortável! ✨
+        </div>
+
+        <div class="space-y-6 text-gray-700 mb-10">
+            <!-- Data -->
+            <div class="flex items-center justify-center gap-4 bg-white/50 py-3 rounded-2xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span class="text-xl font-bold">9 de Maio</span>
+            </div>
+
+            <!-- Local -->
+            <div class="flex items-center justify-center gap-4 bg-white/50 py-3 rounded-2xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span class="text-xl font-bold">Em Minha Casa</span>
+            </div>
+        </div>
+
+        <button onclick="confirmPresence()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-5 rounded-2xl transition-all active:scale-95 shadow-xl text-lg">
+            Confirmar Presença
+        </button>
+
+        <!-- Detalhes Finais -->
+        <div class="mt-8 pt-6 border-t border-dashed border-indigo-200 flex justify-around opacity-70">
+            <div class="flex flex-col items-center">
+                <span class="text-2xl">🍿</span>
+                <span class="text-[10px] uppercase font-bold text-indigo-400">Pipocas</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="text-2xl">🎥</span>
+                <span class="text-[10px] uppercase font-bold text-indigo-400">Filmes</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="text-2xl">🧸</span>
+                <span class="text-[10px] uppercase font-bold text-indigo-400">Jogos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal" class="hidden fixed inset-0 bg-indigo-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] p-10 max-w-sm w-full text-center shadow-2xl">
+            <div class="text-6xl mb-4 text-pink-500">💖</div>
+            <h3 class="text-3xl font-cursive text-indigo-700 mb-3">Confirmado!</h3>
+            <p class="text-gray-600 mb-8 leading-relaxed">Prepara o teu pijama mais fofinho, a Daniela está ansiosa por este dia!</p>
+            <button onclick="closeModal()" class="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-xl hover:bg-indigo-100 transition-colors">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Criar céu estrelado animado
+        const container = document.getElementById('starContainer');
+        const starCount = 60;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 4 + 2 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            container.appendChild(star);
+        }
+
+        function confirmPresence() {
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
